@@ -1,8 +1,8 @@
 #include "../header/sesi_streaming.h"
 
-static void inOrderRec(adrNodeSesi root) {
+void cetakInOrder(adrNodeSesi root) {
     if (root != NULL) {
-        inOrderRec(root->left);
+        cetakInOrder(root->left);
         cout << "ID Sesi: " << root->info.idSesi
              << " | Streamer: " << root->info.idStreamer
              << " | Game: " << root->info.idGame
@@ -11,36 +11,44 @@ static void inOrderRec(adrNodeSesi root) {
              << " | Penonton: " << root->info.jumlahPenonton
              << " | Penayangan: " << root->info.jumlahPenayangan
              << " | Pendapatan: " << root->info.pendapatan << endl;
-        inOrderRec(root->right);
+        cetakInOrder(root->right);
     }
 }
 
-static void preOrderRec(adrNodeSesi root) {
+void cetakPreOrder(adrNodeSesi root) {
     if (root != NULL) {
         cout << "[" << root->info.idSesi << "] ";
-        preOrderRec(root->left);
-        preOrderRec(root->right);
+        cetakPreOrder(root->left);
+        cetakPreOrder(root->right);
     }
 }
 
-static void postOrderRec(adrNodeSesi root) {
+void cetakPostOrder(adrNodeSesi root) {
     if (root != NULL) {
-        postOrderRec(root->left);
-        postOrderRec(root->right);
+        cetakPostOrder(root->left);
+        cetakPostOrder(root->right);
         cout << "[" << root->info.idSesi << "] ";
     }
 }
 
-static int heightRec(adrNodeSesi root) {
-    if (root == NULL) return 0;
-    int kiri = heightRec(root->left);
-    int kanan = heightRec(root->right);
-    return 1 + (kiri > kanan ? kiri : kanan);
+int hitungTinggi(adrNodeSesi root) {
+    if (root == NULL) {
+        return 0;
+    }
+    int kiri = hitungTinggi(root->left);
+    int kanan = hitungTinggi(root->right);
+    if (kiri > kanan) {
+        return 1 + kiri;
+    } else {
+        return 1 + kanan;
+    }
 }
 
-static int countRec(adrNodeSesi root) {
-    if (root == NULL) return 0;
-    return 1 + countRec(root->left) + countRec(root->right);
+int hitungNode(adrNodeSesi root) {
+    if (root == NULL) {
+        return 0;
+    }
+    return 1 + hitungNode(root->left) + hitungNode(root->right);
 }
 
 void printInOrderSesi(BSTSesi T) {
@@ -48,7 +56,7 @@ void printInOrderSesi(BSTSesi T) {
         cout << "BST Sesi Streaming kosong." << endl;
         return;
     }
-    inOrderRec(T.root);
+    cetakInOrder(T.root);
 }
 
 void printPreOrderSesi(BSTSesi T) {
@@ -56,7 +64,7 @@ void printPreOrderSesi(BSTSesi T) {
         cout << "BST Sesi Streaming kosong." << endl;
         return;
     }
-    preOrderRec(T.root);
+    cetakPreOrder(T.root);
     cout << endl;
 }
 
@@ -65,12 +73,14 @@ void printPostOrderSesi(BSTSesi T) {
         cout << "BST Sesi Streaming kosong." << endl;
         return;
     }
-    postOrderRec(T.root);
+    cetakPostOrder(T.root);
     cout << endl;
 }
 
 adrNodeSesi minNodeSesi(BSTSesi T) {
-    if (T.root == NULL) return NULL;
+    if (T.root == NULL) {
+        return NULL;
+    }
     adrNodeSesi curr = T.root;
     while (curr->left != NULL) {
         curr = curr->left;
@@ -79,7 +89,9 @@ adrNodeSesi minNodeSesi(BSTSesi T) {
 }
 
 adrNodeSesi maxNodeSesi(BSTSesi T) {
-    if (T.root == NULL) return NULL;
+    if (T.root == NULL) {
+        return NULL;
+    }
     adrNodeSesi curr = T.root;
     while (curr->right != NULL) {
         curr = curr->right;
@@ -88,11 +100,11 @@ adrNodeSesi maxNodeSesi(BSTSesi T) {
 }
 
 int heightBSTSesi(BSTSesi T) {
-    return heightRec(T.root);
+    return hitungTinggi(T.root);
 }
 
 int countNodeSesi(BSTSesi T) {
-    return countRec(T.root);
+    return hitungNode(T.root);
 }
 
 infotypeSesi inputSesiStreaming() {
