@@ -1,41 +1,67 @@
-#ifndef GAME_H
-#define GAME_H
+#include "../header/sesi_streaming.h"
 
-#include <iostream>
-#include <string>
-using namespace std;
+bool isEmptySesi(BSTSesi T) {
+    return (T.root == NULL);
+}
 
-struct Game {
-    string idGame;
-    string judulGame;
-    string genre;
-    float rating;
-};
+void createBSTSesi(BSTSesi &T) {
+    T.root = NULL;
+}
 
-typedef Game infotypeGame;
-typedef struct ElmGame* adrGame;
+adrNodeSesi alokasiSesi(infotypeSesi x) {
+    adrNodeSesi P = new nodeSesi;
+    P->info = x;
+    P->left = NULL;
+    P->right = NULL;
+    return P;
+}
 
-struct ElmGame {
-    infotypeGame info;
-    adrGame next;
-    adrGame prev;
-};
+void dealokasiSesi(adrNodeSesi &P) {
+    delete P;
+    P = NULL;
+}
 
-struct ListGame {
-    adrGame first;
-    adrGame last;
-};
+adrNodeSesi findNodeSesi(BSTSesi T, string idSesi) {
+    adrNodeSesi cur = T.root;
+    while (cur != NULL) {
+        if (idSesi == cur->info.idSesi) {
+            return cur;
+        } else if (idSesi < cur->info.idSesi) {
+            cur = cur->left;
+        } else {
+            cur = cur->right;
+        }
+    }
+    return NULL;
+}
 
-void createListGame(ListGame &L);
-bool isEmptyGame(ListGame L);
-adrGame alokasiGame(infotypeGame x);
-void dealokasiGame(adrGame &p);
+void insertNodeSesi(BSTSesi &T, adrNodeSesi P) {
+    if (P == NULL) {
+        return;
+    }
 
-void insertFirstGame(ListGame &L, adrGame p);
-void insertLastGame(ListGame &L, adrGame p);
-void deleteGameByID(ListGame &L, string idGame, adrGame &p);
+    if (isEmptySesi(T)) {
+        T.root = P;
+        return;
+    }
 
-adrGame findGame(ListGame L, string idGame);
-void printAllGame(ListGame L);
-
-#endif
+    adrNodeSesi cur = T.root;
+    while (true) {
+        if (P->info.idSesi == cur->info.idSesi) {
+            cout << "ID sesi " << P->info.idSesi << " sudah ada, node tidak disisipkan." << endl;
+            return;
+        } else if (P->info.idSesi < cur->info.idSesi) {
+            if (cur->left == NULL) {
+                cur->left = P;
+                return;
+            }
+            cur = cur->left;
+        } else {
+            if (cur->right == NULL) {
+                cur->right = P;
+                return;
+            }
+            cur = cur->right;
+        }
+    }
+}
