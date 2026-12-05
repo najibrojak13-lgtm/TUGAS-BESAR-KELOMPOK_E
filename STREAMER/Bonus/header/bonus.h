@@ -1,23 +1,22 @@
-#ifndef SARA_H_INCLUDED
-#define SARA_H_INCLUDED
-#include "../../MLL-02/header/aktivitas.h"
+#ifndef BONUS_H_INCLUDED
+#define BONUS_H_INCLUDED
+
+#include <iostream>
+#include <string>
 #include "../../MLL-02/header/streamer.h"
-#include "../../BST/header/nilaiBST.h"
+#include "../../MLL-02/header/game.h"
+#include "../../MLL-02/header/aktivitas.h"
+#include "../../BST/header/sesi_streaming.h"
+#include "../../Khusus/header/khusus.h"
 
-void bonus1(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menampilkan mahasiswa dengan IPS tertinggi pada suatu semester.
-*/
+using namespace std;
 
-void bonus2(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menampilkan mata kuliah dengan jumlah mahasiswa terbanyak.
-*/
+// --- 103012500358 ---
+void tampilGamePenontonPalingSedikit(BSTSesi T, ListGame LG);
+void tampilStreamerAktivitasTerbanyak(BSTSesi T, ListStreamer LS);
 
-void bonus3(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menampilkan transkrip nilai mahasiswa dari seluruh semester.
-*/
+// --- 103012530069 ---
+void tampilRekapPerformaStreaming(BSTSesi T, ListStreamer LS, ListGame LG);
+void tampilRataRataDanRingkasanSesi(BSTSesi T);
 
-
-#endif // SARA_H_INCLUDED
+#endif // BONUS_H_INCLUDED

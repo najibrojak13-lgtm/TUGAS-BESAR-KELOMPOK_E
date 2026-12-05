@@ -1,39 +1,17 @@
 #ifndef INTERFACE_H_INCLUDED
 #define INTERFACE_H_INCLUDED
-#include "MLL-01/header/krs.h"
-#include "MLL-01/header/mahasiswa.h"
-#include "BST/header/nilaiBST.h"
 
-void menu(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu utama ditampilkan dan pilihan pengguna diproses */
+#include "MLL-02/header/streamer.h"
+#include "MLL-02/header/game.h"
+#include "BST/header/sesi_streaming.h"
 
-void menuFiturUmum(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumKRS(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu KRS ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mahasiswa ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumMatakuliah(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mata kuliah ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumNilai(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu nilai ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturKhusus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturBonus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
+void menu(ListStreamer &LS, ListGame &LG, BSTSesi &T);
+void menuFiturUmum(ListStreamer &LS, ListGame &LG, BSTSesi &T);
+void menuFiturUmumStreamer(ListStreamer &LS, ListGame &LG, BSTSesi &T);
+void menuFiturUmumGame(ListStreamer &LS, ListGame &LG, BSTSesi &T);
+void menuFiturUmumAktivitas(ListStreamer &LS, ListGame &LG, BSTSesi &T);
+void menuFiturUmumSesi(ListStreamer &LS, ListGame &LG, BSTSesi &T);
+void menuFiturKhusus(ListStreamer &LS, ListGame &LG, BSTSesi &T);
+void menuFiturBonus(ListStreamer &LS, ListGame &LG, BSTSesi &T);
 
 #endif // INTERFACE_H_INCLUDED

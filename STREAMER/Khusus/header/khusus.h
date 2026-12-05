@@ -1,29 +1,25 @@
 #ifndef KHUSUS_H_INCLUDED
 #define KHUSUS_H_INCLUDED
-#include "../../MLL-02/header/aktivitas.h"
+
+#include <iostream>
+#include <string>
 #include "../../MLL-02/header/streamer.h"
-#include "../../BST/header/nilaiBST.h"
+#include "../../MLL-02/header/game.h"
+#include "../../MLL-02/header/aktivitas.h"
+#include "../../BST/header/sesi_streaming.h"
 
-void khusus1(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Melakukan pengisian nilai mahasiswa dengan memilih mahasiswa dan mata kuliah tersedia.
-*/
+using namespace std;
 
-void khusus2(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menyimpan nilai mahasiswake BST berdasarkan nomor resi (unik dan acak).
-*/
+// --- 103012500358 (2 fungsi khusus) ---
+void catatAtauUpdateSesiStreaming(BSTSesi &T, ListStreamer LS, ListGame LG,
+                                   string idSesi, string idStreamer, string idGame,
+                                   string tanggalStreaming, int durasi,
+                                   int jumlahPenonton, int jumlahPenayangan,
+                                   double pendapatan);
+void simpanSesiKeBSTUnikAcak(BSTSesi &T, infotypeSesi dataSesi);
 
-void khusus3(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menampilkan Kartu Hasil Studi (KHS) mahasiswa berdasarkan semester tertentu dengan menampilkan
-        daftar mata kuliah beserta nilai yang diperoleh
-*/
-
-void khusus4(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menghitung Indeks Prestasi Semester (IPS) mahasiswa berdasarkan nilai mata kuliah dan jumlah SKS yang
-        diambil pada semester tersebut
-*/
+// --- 103012530069 (2 fungsi khusus) ---
+void tampilStreamerPenontonDanPendapatanTerbanyak(BSTSesi T, ListStreamer LS);
+void tampilPendapatanAplikasi5Persen(BSTSesi T);
 
 #endif // KHUSUS_H_INCLUDED

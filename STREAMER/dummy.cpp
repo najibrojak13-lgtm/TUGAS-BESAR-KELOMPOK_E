@@ -6,9 +6,9 @@ void runDummyStreamer(ListStreamer &LS) {
     cout << "=== DUMMY STREAMER (MLL PARENT) ===" << endl;
     createListStreamer(LS);
 
-    infotypeStreamer s1 = {"STR-01", "RakaGaming", "YouTube", 125000};
-    infotypeStreamer s2 = {"STR-02", "NadiaPlay", "Twitch", 84000};
-    infotypeStreamer s3 = {"STR-03", "DimasLive", "TikTok", 53000};
+    infotypeStreamer s1 = {"STR-01", "NajibImut", "YouTube", 125000};
+    infotypeStreamer s2 = {"STR-02", "CatflipPlay", "Twitch", 84000};
+    infotypeStreamer s3 = {"STR-03", "LiveCelink", "TikTok", 53000};
 
     insertFirstStreamer(LS, alokasiStreamer(s1));
     insertLastStreamer(LS, alokasiStreamer(s2));
