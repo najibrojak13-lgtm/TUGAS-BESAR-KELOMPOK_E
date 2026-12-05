@@ -1,39 +1,70 @@
-#include "../header/khusus.h"
+#include "../../Khusus/header/khusus.h"
 
-void khusus1(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. -
-   F.S. Melakukan pengisian nilai mahasiswa dengan memilih mahasiswa dan mata kuliah tersedia.
-*/
-{
-    // tambahkan code disini
+// ================= 103012500358 =================
 
+
+
+// ================= 103012530069 =================
+
+void akumulasiStreamerBST(adrNodeSesi root, string idStreamer, int &totalPenonton, double &totalPendapatan) {
+    if (root != NULL) {
+        if (root->info.idStreamer == idStreamer) {
+            totalPenonton += root->info.jumlahPenonton;
+            totalPendapatan += root->info.pendapatan;
+        }
+        akumulasiStreamerBST(root->left, idStreamer, totalPenonton, totalPendapatan);
+        akumulasiStreamerBST(root->right, idStreamer, totalPenonton, totalPendapatan);
+    }
 }
 
-void khusus2(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. -
-   F.S. Menyimpan nilai mahasiswake BST berdasarkan nomor resi (unik dan acak).
-*/
-{
-    // tambahkan code disini
+void tampilStreamerPenontonDanPendapatanTerbanyak(BSTSesi T, ListStreamer LS) {
+    if (isEmptySesi(T) || LS.first == NULL) {
+        cout << "Data BST sesi atau daftar streamer masih kosong." << endl;
+        return;
+    }
 
+    adrStreamer p = LS.first;
+    adrStreamer streamerPenontonMax = NULL;
+    int maxPenonton = -1;
+
+    adrStreamer streamerPendapatanMax = NULL;
+    double maxPendapatan = -1.0;
+
+    while (p != NULL) {
+        int totPenonton = 0;
+        double totPendapatan = 0.0;
+        akumulasiStreamerBST(T.root, p->info.idStreamer, totPenonton, totPendapatan);
+
+        if (streamerPenontonMax == NULL || totPenonton > maxPenonton) {
+            maxPenonton = totPenonton;
+            streamerPenontonMax = p;
+        }
+        if (streamerPendapatanMax == NULL || totPendapatan > maxPendapatan) {
+            maxPendapatan = totPendapatan;
+            streamerPendapatanMax = p;
+        }
+        p = p->next;
+    }
+
+    if (streamerPenontonMax != NULL) {
+        cout << "Streamer Penonton Terbanyak  : " << streamerPenontonMax->info.namaStreamer
+             << " (" << maxPenonton << " penonton)" << endl;
+    }
+    if (streamerPendapatanMax != NULL) {
+        cout << "Streamer Pendapatan Terbanyak: " << streamerPendapatanMax->info.namaStreamer
+             << " (Rp" << maxPendapatan << ")" << endl;
+    }
 }
 
-void khusus3(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. -
-   F.S. Menampilkan Kartu Hasil Studi (KHS) mahasiswa berdasarkan semester tertentu dengan menampilkan
-        daftar mata kuliah beserta nilai yang diperoleh
-*/
-{
-    // tambahkan code disini
-
+double totalPendapatanSesiBST(adrNodeSesi root) {
+    if (root == NULL) {
+        return 0.0;
+    }
+    return root->info.pendapatan + totalPendapatanSesiBST(root->left) + totalPendapatanSesiBST(root->right);
 }
 
-void khusus4(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. -
-   F.S. Menghitung Indeks Prestasi Semester (IPS) mahasiswa berdasarkan nilai mata kuliah dan jumlah SKS yang
-        diambil pada semester tersebut
-*/
-{
-    // tambahkan code disini
-
+void tampilPendapatanAplikasi5Persen(BSTSesi T) {
+    double totalKotor = totalPendapatanSesiBST(T.root);
+    double potongan5Persen = totalKotor * 0.05;
+    cout << "Total Pendapatan Aplikasi (potongan 5%): Rp" << potongan5Persen << endl;
 }
