@@ -2,6 +2,88 @@
 
 // ================= 103012500358 =================
 
+void tampilGamePenontonPalingSedikit(BSTSesi T, ListGame LG) {
+    if (isEmptySesi(T)) {
+        cout << "Data sesi streaming kosong." << endl;
+        return;
+    }
+    if (isEmptyGame(LG)) {
+        cout << "Data game kosong." << endl;
+        return;
+    }
+    bool ada = false;
+    int minPenonton = 0;
+    adrGame p = LG.first;
+    while (p != NULL) {
+        int jumlahSesi = 0;
+        int totalPenonton = 0;
+        hitungStatGame(T.root, p->info.idGame, jumlahSesi, totalPenonton);
+        if (jumlahSesi > 0) {
+            if (!ada || totalPenonton < minPenonton) {
+                minPenonton = totalPenonton;
+                ada = true;
+            }
+        }
+        p = p->next;
+    }
+
+    if (!ada) {
+        cout << "Belum ada game yang pernah di-streaming." << endl;
+        return;
+    }
+    cout << "Game dengan total penonton paling sedikit:" << endl;
+    p = LG.first;
+    while (p != NULL) {
+        int jumlahSesi = 0;
+        int totalPenonton = 0;
+        hitungStatGame(T.root, p->info.idGame, jumlahSesi, totalPenonton);
+        if (jumlahSesi > 0 && totalPenonton == minPenonton) {
+            cout << "[" << p->info.idGame << "] " << p->info.judulGame
+                 << " | Genre: " << p->info.genre
+                 << " | Rating: " << p->info.rating
+                 << " | Jumlah Sesi: " << jumlahSesi
+                 << " | Total Penonton: " << totalPenonton << endl;
+        }
+        p = p->next;
+    }
+}
+
+void tampilStreamerAktivitasTerbanyak(BSTSesi T, ListStreamer LS) {
+    if (isEmptySesi(T)) {
+        cout << "Data sesi streaming kosong." << endl;
+        return;
+    }
+    if (isEmptyStreamer(LS)) {
+        cout << "Data streamer kosong." << endl;
+        return;
+    }
+    int maxSesi = 0;
+    adrStreamer p = LS.first;
+    while (p != NULL) {
+        int jumlahSesi = hitungSesiStreamer(T.root, p->info.idStreamer);
+        if (jumlahSesi > maxSesi) {
+            maxSesi = jumlahSesi;
+        }
+        p = p->next;
+    }
+
+    if (maxSesi == 0) {
+        cout << "Belum ada streamer yang memiliki sesi streaming." << endl;
+        return;
+    }
+    cout << "Streamer dengan aktivitas streaming terbanyak:" << endl;
+    p = LS.first;
+    while (p != NULL) {
+        int jumlahSesi = hitungSesiStreamer(T.root, p->info.idStreamer);
+        if (jumlahSesi == maxSesi) {
+            cout << "[" << p->info.idStreamer << "] " << p->info.namaStreamer
+                 << " | Platform: " << p->info.platform
+                 << " | Follower: " << p->info.jumlahFollower
+                 << " | Jumlah Sesi: " << jumlahSesi << endl;
+        }
+        p = p->next;
+    }
+}
 
 // ================= 103012530069 =================
 
