@@ -33,11 +33,12 @@ adrAktivitas findElmAktivitas(ListAktivitas L, string tanggal)
     {
         P = P->next;
     }
-    return P; // NULL jika tidak ditemukan
+    return P;
 }
 
 void insertFirstAktivitas(ListAktivitas &L, adrAktivitas P)
 {
+    if (P == NULL) return;
     if (isEmptyAktivitas(L))
     {
         L.first = P;
