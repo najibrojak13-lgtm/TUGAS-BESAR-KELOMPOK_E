@@ -1,4 +1,28 @@
 #include "../../Bonus/header/bonus.h"
+#include <iostream>
+
+using namespace std;
+
+// ================= Helper 103012500358 =================
+
+void hitungStatGame(adrNodeSesi root, string idGame, int &jumlahSesi, int &totalPenonton) {
+    if (root != NULL) {
+        if (root->info.idGame == idGame) {
+            jumlahSesi++;
+            totalPenonton += root->info.jumlahPenonton;
+        }
+        hitungStatGame(root->left, idGame, jumlahSesi, totalPenonton);
+        hitungStatGame(root->right, idGame, jumlahSesi, totalPenonton);
+    }
+}
+
+int hitungSesiStreamer(adrNodeSesi root, string idStreamer) {
+    if (root == NULL) {
+        return 0;
+    }
+    int hitung = (root->info.idStreamer == idStreamer) ? 1 : 0;
+    return hitung + hitungSesiStreamer(root->left, idStreamer) + hitungSesiStreamer(root->right, idStreamer);
+}
 
 // ================= 103012500358 =================
 

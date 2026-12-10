@@ -1,5 +1,6 @@
 #ifndef AKTIVITAS_H_INCLUDED
 #define AKTIVITAS_H_INCLUDED
+#include "streamer.h"
 #include "game.h"
 #include <string>
 #include <iostream>
@@ -11,8 +12,10 @@ struct infotypeAktivitas
     string tanggal;
     string status;
     string tingkatan;
+    adrStreamer parentStreamer;
+    adrGame childGame;
 };
-typedef struct elmAktivitas *adrAktivitas;  
+typedef struct elmAktivitas *adrAktivitas;
 struct elmAktivitas
 {
     infotypeAktivitas info;

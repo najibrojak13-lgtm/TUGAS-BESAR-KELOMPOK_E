@@ -1,8 +1,79 @@
 #include "../../Khusus/header/khusus.h"
+#include <cstdlib>
+#include <ctime>
 
 // ================= 103012500358 =================
 
+void catatAtauUpdateSesiStreaming(BSTSesi &T, ListStreamer LS, ListGame LG,
+                                   string idSesi, string idStreamer, string idGame,
+                                   string tanggalStreaming, int durasi,
+                                   int jumlahPenonton, int jumlahPenayangan,
+                                   double pendapatan) {
+    if (findStreamer(LS, idStreamer) == NULL) {
+        cout << "Streamer dengan ID " << idStreamer << " tidak ditemukan." << endl;
+        return;
+    }
+    if (findGame(LG, idGame) == NULL) {
+        cout << "Game dengan ID " << idGame << " tidak ditemukan." << endl;
+        return;
+    }
 
+    adrNodeSesi target = findNodeSesi(T, idSesi);
+    if (target != NULL) {
+        target->info.idStreamer = idStreamer;
+        target->info.idGame = idGame;
+        target->info.tanggalStreaming = tanggalStreaming;
+        target->info.durasi = durasi;
+        target->info.jumlahPenonton = jumlahPenonton;
+        target->info.jumlahPenayangan = jumlahPenayangan;
+        target->info.pendapatan = pendapatan;
+        cout << "Sesi " << idSesi << " berhasil diperbarui." << endl;
+    } else {
+        infotypeSesi baru = {idSesi, idStreamer, idGame, tanggalStreaming,
+                             durasi, jumlahPenonton, jumlahPenayangan, pendapatan};
+        insertNodeSesi(T, alokasiSesi(baru));
+        cout << "Sesi baru " << idSesi << " berhasil dicatat." << endl;
+    }
+}
+
+void simpanSesiKeBSTUnikAcak(BSTSesi &T, infotypeSesi dataSesi) {
+    if (findNodeSesi(T, dataSesi.idSesi) != NULL) {
+        cout << "ID sesi " << dataSesi.idSesi << " sudah ada (duplikat dibatalkan)." << endl;
+        return;
+    }
+
+    adrNodeSesi P = alokasiSesi(dataSesi);
+    if (isEmptySesi(T)) {
+        T.root = P;
+        cout << "Sesi " << dataSesi.idSesi << " disimpan sebagai root BST." << endl;
+        return;
+    }
+
+    static bool seeded = false;
+    if (!seeded) {
+        srand(static_cast<unsigned int>(time(NULL)));
+        seeded = true;
+    }
+
+    adrNodeSesi cur = T.root;
+    while (true) {
+        int arah = rand() % 2; // 0 = kiri, 1 = kanan
+        if (arah == 0) {
+            if (cur->left == NULL) {
+                cur->left = P;
+                break;
+            }
+            cur = cur->left;
+        } else {
+            if (cur->right == NULL) {
+                cur->right = P;
+                break;
+            }
+            cur = cur->right;
+        }
+    }
+    cout << "Sesi " << dataSesi.idSesi << " berhasil disimpan secara unik & acak ke BST." << endl;
+}
 
 // ================= 103012530069 =================
 
